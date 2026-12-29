@@ -3,269 +3,141 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HSSC PYQ Master</title>
 <style>
-:root{--bg:#f3f6fc;--card:#fff;--text:#17233b;--muted:#64748b;--primary:#315bea;--line:#e5eaf3}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
-header{background:#172b59;color:white;padding:20px}
-header h1{margin:0;font-size:23px}
-header p{margin:7px 0 0;color:#d6e0ff;font-size:13px}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;background:white;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
-nav button,.btn{border:0;border-radius:9px;padding:11px 14px;background:#eaf0ff;color:#2448b6;font-weight:bold;white-space:nowrap}
-nav button.active,.btn.primary{background:var(--primary);color:white}
-main{max-width:1050px;margin:auto;padding:16px}
-section{display:none}
-section.active{display:block}
-h2{font-size:21px;margin:8px 0 15px}
-h3{font-size:16px;margin:0 0 10px}
-p{line-height:1.5}
+body{margin:0;background:#f3f6fc;color:#17233b;font-family:Arial,sans-serif}
+header{background:#172b59;color:white;padding:22px}
+header h1{margin:0;font-size:24px}
+header p{margin:7px 0 0;color:#dce5ff;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;background:white;padding:12px;position:sticky;top:0;z-index:5}
+button{border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer}
+nav button{background:#edf1fb;color:#3155b9;white-space:nowrap}
+nav button.active,.primary{background:#315bea;color:white}
+main{max-width:1000px;margin:auto;padding:15px}
+section{display:none}section.active{display:block}
+h2{font-size:21px}
+.card{background:white;border:1px solid #e2e8f2;border-radius:14px;padding:16px;margin:12px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.card{background:var(--card);padding:16px;border-radius:14px;border:1px solid var(--line);margin-bottom:13px}
-.stat{font-size:25px;font-weight:bold;color:var(--primary)}
-.muted{color:var(--muted);font-size:13px}
-select,input{width:100%;padding:12px;border:1px solid #d7deeb;border-radius:9px;background:white;margin:6px 0 12px;font-size:15px}
-label{font-weight:bold;font-size:13px}
-button{cursor:pointer}
-.btn{margin:4px 3px 4px 0}
-.topic{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.question{font-size:17px;line-height:1.5;font-weight:bold;margin:12px 0}
-.option{display:block;padding:12px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer}
-.option:has(input:checked){border-color:var(--primary);background:#eef2ff}
-.option input{width:auto;margin:0 8px 0 0}
-.notice{background:#fff8e6;border:1px solid #f4dfaa;padding:12px;border-radius:10px;font-size:13px}
-.hidden{display:none!important}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.big{font-size:26px;font-weight:bold;color:#315bea}
+.muted{color:#718096;font-size:13px}
+.exam{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exam button{background:#eaf0ff;color:#3155b9}
+select{width:100%;padding:12px;border:1px solid #d7deeb;border-radius:9px;margin:8px 0}
+.badge{font-size:11px;background:#edf2ff;color:#3155b9;padding:5px 8px;border-radius:20px}
+a{color:#315bea}
+.note{background:#fff7df;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
 </style>
 </head>
 <body>
 <header>
 <h1>HSSC PYQ MASTER</h1>
-<p>Group C & Group D | Previous Year Questions | Mock Test</p>
+<p>Group C & Group D | Previous Year Papers | Mock Tests</p>
 </header>
 
 <nav>
-<button class="active" onclick="show('dashboard',this)">Dashboard</button>
-<button onclick="show('topics',this)">Topic-wise PYQ</button>
-<button onclick="show('mock',this)">Mock Test</button>
-<button onclick="show('report',this)">Reports</button>
-<button onclick="show('settings',this)">Settings</button>
+<button class="active" onclick="page('home',this)">Dashboard</button>
+<button onclick="page('topics',this)">Topic-wise PYQ</button>
+<button onclick="page('reports',this)">Reports</button>
+<button onclick="page('settings',this)">Settings</button>
 </nav>
 
 <main>
-<section id="dashboard" class="active">
-<h2>आपका Dashboard</h2>
+<section id="home" class="active">
+<h2>Welcome to HSSC PYQ Master</h2>
 <div class="grid">
-<div class="card"><div class="muted">कुल उपलब्ध PYQ</div><div class="stat" id="totalQ">0</div></div>
-<div class="card"><div class="muted">Mock Tests दिए</div><div class="stat" id="totalTests">0</div></div>
-<div class="card"><div class="muted">कुल सही उत्तर</div><div class="stat" id="totalCorrect">0</div></div>
-<div class="card"><div class="muted">औसत स्कोर</div><div class="stat" id="avgScore">0%</div></div>
+<div class="card"><div class="muted">Group C Papers</div><div class="big">सूची</div></div>
+<div class="card"><div class="muted">Group D Papers</div><div class="big">सूची</div></div>
 </div>
 <div class="card">
-<h3>अपनी परीक्षा चुनें</h3>
-<select id="group">
-<option value="All">सभी ग्रुप</option>
-<option value="Group C">Group C</option>
-<option value="Group D">Group D</option>
-</select>
-<p class="muted">चयन के अनुसार उपलब्ध प्रश्न और पेपर दिखेंगे।</p>
-<button class="btn primary" onclick="show('topics')">Topic-wise पढ़ें</button>
-<button class="btn primary" onclick="show('mock')">Mock Test शुरू करें</button>
+<h3>अपना Group चुनें</h3>
+<div class="grid">
+<button class="primary" onclick="showGroup('C')">GROUP C</button>
+<button class="primary" onclick="showGroup('D')">GROUP D</button>
 </div>
-<div class="notice">नोट: प्रश्न बैंक में केवल सत्यापित पुराने HSSC प्रश्न जोड़े जाएंगे। खाली डेटाबेस को वास्तविक PYQ नहीं माना जाएगा।</div>
+</div>
+<div id="paperArea" class="card" style="display:none">
+<h2 id="groupTitle"></h2>
+<p class="muted">परीक्षा और शिफ्ट की सूची</p>
+<div id="paperList"></div>
+</div>
+<div class="note">नोट: सूची में पेपर का लिंक उपलब्ध होना और ऑनलाइन Mock Test के प्रश्न उपलब्ध होना अलग-अलग बातें हैं। केवल सत्यापित प्रश्नों से ही Mock Test बनेगा।</div>
 </section>
 
 <section id="topics">
 <h2>Topic-wise PYQ</h2>
 <div class="card">
-<label>Group चुनें</label>
-<select id="topicGroup" onchange="renderTopics()">
-<option>All</option><option>Group C</option><option>Group D</option>
-</select>
-<label>Subject चुनें</label>
-<select id="subject" onchange="renderTopics()">
-<option value="All">सभी विषय</option>
+<p>विषय चुनें</p>
+<select id="subject">
 <option>Haryana GK</option><option>General Studies</option>
-<option>Reasoning</option><option>Maths</option><option>English</option><option>Hindi</option>
+<option>Reasoning</option><option>Maths</option>
+<option>Hindi</option><option>English</option>
 </select>
-<label>Year चुनें</label>
-<select id="year" onchange="renderTopics()">
-<option value="All">सभी वर्ष</option>
-<option>2018</option><option>2019</option><option>2020</option>
-<option>2021</option><option>2022</option><option>2023</option>
-<option>2024</option><option>2025</option><option>2026</option>
-</select>
-<div id="topicList"></div>
+<p class="muted">टॉपिक और प्रश्नों की सूची वास्तविक पेपरों से डेटा जोड़ने के बाद दिखाई जाएगी।</p>
 </div>
 </section>
 
-<section id="mock">
-<h2>Mock Test</h2>
-<div class="card" id="mockSetup">
-<h3>Mock Test सेटिंग</h3>
-<label>Group</label>
-<select id="mockGroup"><option>All</option><option>Group C</option><option>Group D</option></select>
-<label>प्रश्नों की संख्या</label>
-<select id="mockCount"><option>25</option><option>50</option><option selected>100</option></select>
-<p class="muted">समय: 2 घंटे | सही उत्तर: +1 | गलत उत्तर: 0 | बिना उत्तर: 0</p>
-<button class="btn primary" onclick="startMock()">Start Mock Test</button>
-<p class="muted" id="mockAvailable"></p>
-</div>
-<div class="card hidden" id="testArea">
-<div class="topic"><b id="progress">प्रश्न 1</b><b id="timer">02:00:00</b></div>
-<div class="question" id="questionText"></div>
-<div id="options"></div>
-<button class="btn" onclick="prevQuestion()">Previous</button>
-<button class="btn primary" onclick="nextQuestion()">Next</button>
-<button class="btn" onclick="submitMock()">Submit Test</button>
-</div>
-<div class="card hidden" id="testResult"></div>
-</section>
-
-<section id="report">
-<h2>आपकी Reports</h2>
+<section id="reports">
+<h2>Reports</h2>
 <div class="card">
-<div class="grid">
-<div><div class="muted">कुल टेस्ट</div><div class="stat" id="rTests">0</div></div>
-<div><div class="muted">औसत अंक</div><div class="stat" id="rAvg">0</div></div>
-<div><div class="muted">सर्वश्रेष्ठ अंक</div><div class="stat" id="rBest">0</div></div>
+<p>अभी कोई Mock Test रिकॉर्ड उपलब्ध नहीं है।</p>
+<p class="muted">टेस्ट पूरे होने के बाद स्कोर और प्रदर्शन यहाँ दिखाई देगा।</p>
 </div>
-</div>
-<div id="history"></div>
 </section>
 
 <section id="settings">
 <h2>Settings</h2>
 <div class="card">
-<h3>Mock Test Settings</h3>
-<p>कुल समय: 2 घंटे</p>
-<p>सही उत्तर: +1 अंक</p>
-<p>गलत उत्तर: 0 अंक</p>
-<p>बिना उत्तर: 0 अंक</p>
-</div>
-<div class="card">
-<h3>डेटा</h3>
-<p class="muted">आपके टेस्ट के परिणाम इसी डिवाइस के ब्राउज़र में सेव होंगे।</p>
-<button class="btn" onclick="downloadResults()">Result Download करें</button>
+<p>पेपर के मूल प्रश्नों की संख्या ही रखी जाएगी।</p>
+<p>गलत उत्तर और बिना उत्तर के अंक संबंधित परीक्षा के मूल नियमों के अनुसार रखे जाएँगे।</p>
 </div>
 </section>
 </main>
-<footer>HSSC PYQ Master • Practice & Revision</footer>
 
 <script>
-// सत्यापित PYQ मिलने पर इसी सूची में प्रश्न जोड़े जाएंगे।
-// हर प्रश्न में year, group, subject, topic, shift, question,
-// options और answer देना जरूरी है।
-const PYQ_DATA = [];
+const papers={
+D:[
+{year:2018,name:"HSSC Group D",date:"10 November 2018",shift:"Shift 1",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
+{year:2018,name:"HSSC Group D",date:"10 November 2018",shift:"Shift 2",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
+{year:2018,name:"HSSC Group D",date:"17 November 2018",shift:"Shift 1",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
+{year:2018,name:"HSSC Group D",date:"17 November 2018",shift:"Shift 2",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
+{year:2018,name:"HSSC Group D",date:"18 November 2018",shift:"Shift 1",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
+{year:2018,name:"HSSC Group D",date:"18 November 2018",shift:"Shift 2",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
+{year:2023,name:"HSSC CET Group D",date:"21 October 2023",shift:"Shift 1",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
+{year:2023,name:"HSSC CET Group D",date:"21 October 2023",shift:"Shift 2",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
+{year:2023,name:"HSSC CET Group D",date:"22 October 2023",shift:"Shift 1",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
+{year:2023,name:"HSSC CET Group D",date:"22 October 2023",shift:"Shift 2",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"}
+],
+C:[
+{year:2022,name:"HSSC CET Group C",date:"5–6 November 2022",shift:"Paper collection",url:"https://pyqsathi.com/exams/state/hssc-cet/previous-year-papers/"},
+{year:2025,name:"HSSC CET Group C",date:"26 July 2025",shift:"Morning Shift",url:"https://pyqsathi.com/exams/state/hssc-cet/previous-year-papers/"},
+{year:2025,name:"HSSC CET Group C",date:"26 July 2025",shift:"Evening Shift",url:"https://pyqsathi.com/exams/state/hssc-cet/previous-year-papers/"},
+{year:2025,name:"HSSC CET Group C",date:"27 July 2025",shift:"Morning Shift",url:"https://pyqsathi.com/exams/state/hssc-cet/previous-year-papers/"},
+{year:2025,name:"HSSC CET Group C",date:"27 July 2025",shift:"Evening Shift",url:"https://pyqsathi.com/exams/state/hssc-cet/previous-year-papers/"}
+]
+};
 
-let current=[],answers={},index=0,seconds=7200,timerId=null;
-let historyData=JSON.parse(localStorage.getItem("hsscHistory")||"[]");
-
-function show(id,btn){
- document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
- if(btn)btn.classList.add("active");
- if(id==="topics")renderTopics();
- if(id==="dashboard")updateStats();
- if(id==="report")renderReports();
+function page(id,btn){
+document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+if(btn)btn.classList.add("active");
 }
-function updateStats(){
- document.getElementById("totalQ").textContent=PYQ_DATA.length;
- document.getElementById("totalTests").textContent=historyData.length;
- let correct=historyData.reduce((a,b)=>a+b.correct,0);
- document.getElementById("totalCorrect").textContent=correct;
- let avg=historyData.length?Math.round(historyData.reduce((a,b)=>a+b.score,0)/historyData.length):0;
- document.getElementById("avgScore").textContent=avg+"%";
+function showGroup(g){
+const data=papers[g];
+document.getElementById("paperArea").style.display="block";
+document.getElementById("groupTitle").textContent="HSSC Group "+g+" – All Papers";
+document.getElementById("paperList").innerHTML=data.map((p,i)=>`
+<div class="card exam">
+<div>
+<b>${p.name}</b>
+<div class="muted">${p.date} • ${p.shift}</div>
+<span class="badge">${p.year}</span>
+</div>
+<a href="${p.url}" target="_blank" rel="noopener"><button>Paper देखें</button></a>
+</div>`).join("");
 }
-function renderTopics(){
- let g=document.getElementById("topicGroup").value;
- let s=document.getElementById("subject").value;
- let y=document.getElementById("year").value;
- let data=PYQ_DATA.filter(q=>(g==="All"||q.group===g)&&(s==="All"||q.subject===s)&&(y==="All"||String(q.year)===y));
- let topics=[...new Set(data.map(q=>q.topic))];
- let box=document.getElementById("topicList");
- if(!topics.length){box.innerHTML='<p class="notice">इस चयन के लिए अभी सत्यापित PYQ उपलब्ध नहीं हैं। प्रश्न बैंक में असली पेपर जोड़ने के बाद टॉपिक यहाँ दिखाई देंगे।</p>';return;}
- box.innerHTML=topics.map(t=>`<div class="card topic"><div><b>${t}</b><div class="muted">${data.filter(q=>q.topic===t).length} प्रश्न</div></div><button class="btn primary" onclick="openTopic('${t.replace(/'/g,"")}')">देखें</button></div>`).join("");
-}
-function openTopic(t){
- current=PYQ_DATA.filter(q=>q.topic===t);answers={};index=0;
- show("mock");
- document.getElementById("mockSetup").classList.add("hidden");
- document.getElementById("testResult").classList.add("hidden");
- document.getElementById("testArea").classList.remove("hidden");
- clearInterval(timerId);seconds=7200;drawQuestion();runTimer();
-}
-function startMock(){
- let g=document.getElementById("mockGroup").value;
- let n=Number(document.getElementById("mockCount").value);
- let pool=PYQ_DATA.filter(q=>g==="All"||q.group===g);
- if(pool.length<n){document.getElementById("mockAvailable").textContent=`अभी ${pool.length} सत्यापित प्रश्न उपलब्ध हैं। ${n} प्रश्नों का टेस्ट शुरू करने के लिए पर्याप्त PYQ नहीं हैं।`;return;}
- current=[...pool].sort(()=>Math.random()-.5).slice(0,n);
- answers={};index=0;seconds=7200;
- document.getElementById("mockSetup").classList.add("hidden");
- document.getElementById("testResult").classList.add("hidden");
- document.getElementById("testArea").classList.remove("hidden");
- drawQuestion();runTimer();
-}
-function drawQuestion(){
- let q=current[index];
- document.getElementById("progress").textContent=`प्रश्न ${index+1} / ${current.length}`;
- document.getElementById("questionText").textContent=q.question;
- document.getElementById("options").innerHTML=q.options.map((o,i)=>`<label class="option"><input type="radio" name="answer" value="${i}" ${answers[index]===i?"checked":""} onchange="answers[${index}]=${i}">${o}</label>`).join("");
-}
-function nextQuestion(){if(index<current.length-1){index++;drawQuestion();}}
-function prevQuestion(){if(index>0){index--;drawQuestion();}}
-function runTimer(){
- clearInterval(timerId);
- timerId=setInterval(()=>{
- seconds--;
- let h=String(Math.floor(seconds/3600)).padStart(2,"0");
- let m=String(Math.floor(seconds%3600/60)).padStart(2,"0");
- let s=String(seconds%60).padStart(2,"0");
- document.getElementById("timer").textContent=`${h}:${m}:${s}`;
- if(seconds<=0)submitMock();
- },1000);
-}
-function submitMock(){
- if(!current.length)return;
- clearInterval(timerId);
- let correct=0,wrong=0,unattempted=0;
- current.forEach((q,i)=>{
- if(answers[i]===undefined)unattempted++;
- else if(answers[i]===q.answer)correct++;
- else wrong++;
- });
- let score=correct;
- let record={date:new Date().toLocaleString("hi-IN"),total:current.length,correct,wrong,unattempted,score};
- historyData.push(record);
- localStorage.setItem("hsscHistory",JSON.stringify(historyData));
- document.getElementById("testArea").classList.add("hidden");
- let r=document.getElementById("testResult");
- r.classList.remove("hidden");
- r.innerHTML=`<h3>Test Result</h3><div class="stat">${score} / ${current.length}</div><p>सही: ${correct} | गलत: ${wrong} | छोड़े: ${unattempted}</p><p>सभी प्रश्नों की समीक्षा अगले अपडेट में उपलब्ध होगी।</p><button class="btn primary" onclick="resetMock()">नया टेस्ट</button>`;
- updateStats();
-}
-function resetMock(){
- clearInterval(timerId);
- document.getElementById("mockSetup").classList.remove("hidden");
- document.getElementById("testArea").classList.add("hidden");
- document.getElementById("testResult").classList.add("hidden");
- document.getElementById("mockAvailable").textContent="";
-}
-function renderReports(){
- document.getElementById("rTests").textContent=historyData.length;
- let avg=historyData.length?Math.round(historyData.reduce((a,b)=>a+b.score,0)/historyData.length):0;
- document.getElementById("rAvg").textContent=avg;
- document.getElementById("rBest").textContent=historyData.length?Math.max(...historyData.map(x=>x.score)):0;
- document.getElementById("history").innerHTML=historyData.slice().reverse().map(x=>`<div class="card"><b>${x.date}</b><p>स्कोर ${x.score}/${x.total} • सही ${x.correct} • गलत ${x.wrong} • छोड़े ${x.unattempted}</p></div>`).join("")||'<p class="muted">अभी कोई टेस्ट रिकॉर्ड नहीं है।</p>';
-}
-function downloadResults(){
- let blob=new Blob([JSON.stringify(historyData,null,2)],{type:"application/json"});
- let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="HSSC-Results.json";a.click();URL.revokeObjectURL(a.href);
-}
-updateStats();renderTopics();renderReports();
 </script>
 </body>
 </html>
