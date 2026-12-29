@@ -1,143 +1,100 @@
-
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HSSC PYQ Master</title>
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173b68"><link rel="manifest" href="./manifest.webmanifest"><title>HSSC PYQ Master</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f6fc;color:#17233b;font-family:Arial,sans-serif}
-header{background:#172b59;color:white;padding:22px}
-header h1{margin:0;font-size:24px}
-header p{margin:7px 0 0;color:#dce5ff;font-size:13px}
-nav{display:flex;gap:8px;overflow:auto;background:white;padding:12px;position:sticky;top:0;z-index:5}
-button{border:0;border-radius:9px;padding:12px 15px;font-weight:bold;cursor:pointer}
-nav button{background:#edf1fb;color:#3155b9;white-space:nowrap}
-nav button.active,.primary{background:#315bea;color:white}
-main{max-width:1000px;margin:auto;padding:15px}
-section{display:none}section.active{display:block}
-h2{font-size:21px}
-.card{background:white;border:1px solid #e2e8f2;border-radius:14px;padding:16px;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.big{font-size:26px;font-weight:bold;color:#315bea}
-.muted{color:#718096;font-size:13px}
-.exam{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.exam button{background:#eaf0ff;color:#3155b9}
-select{width:100%;padding:12px;border:1px solid #d7deeb;border-radius:9px;margin:8px 0}
-.badge{font-size:11px;background:#edf2ff;color:#3155b9;padding:5px 8px;border-radius:20px}
-a{color:#315bea}
-.note{background:#fff7df;padding:12px;border-radius:9px;font-size:13px;line-height:1.5}
-</style>
-</head>
-<body>
-<header>
-<h1>HSSC PYQ MASTER</h1>
-<p>Group C & Group D | Previous Year Papers | Mock Tests</p>
-</header>
-
-<nav>
-<button class="active" onclick="page('home',this)">Dashboard</button>
-<button onclick="page('topics',this)">Topic-wise PYQ</button>
-<button onclick="page('reports',this)">Reports</button>
-<button onclick="page('settings',this)">Settings</button>
-</nav>
-
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font:15px system-ui,Arial,sans-serif}header{background:linear-gradient(120deg,#173b68,#2563a8);color:#fff;padding:22px 16px}.wrap{max-width:1000px;margin:auto;padding:0 14px}.brand{font-size:11px;letter-spacing:1px;opacity:.85}.hero{font-size:27px;font-weight:800;margin:6px 0}.sub{font-size:13px;opacity:.9}main{max-width:1000px;margin:auto;padding:14px}.panel{background:#fff;border:1px solid #dce4ef;border-radius:14px;padding:14px;margin:12px 0}h2{font-size:17px;margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f8faff;border:1px solid #e0e8f2;border-radius:10px;padding:10px}.stat b{display:block;font-size:21px;color:#173b68}.stat span,.muted{font-size:12px;color:#64748b}.subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.subject{border:1px solid #dce4ef;border-radius:11px;overflow:hidden}.subject summary{background:#f8faff;padding:12px;color:#173b68;font-weight:750;cursor:pointer}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px}.topic{padding:9px;text-align:left;border:1px solid #dce4ef;border-radius:8px;background:#fff;color:#263449;font-size:12px;cursor:pointer}.topic.active{background:#eaf2ff;border-color:#2563eb;color:#174a91}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}label{font-size:12px;color:#64748b;font-weight:700;display:block;margin:7px 0 4px}select,input,textarea{width:100%;border:1px solid #dce4ef;border-radius:8px;padding:10px;background:white;font:inherit;color:#172033}button{border:0;border-radius:8px;padding:10px 13px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer}.secondary{background:#eaf2ff;color:#174a91}.question{border:1px solid #dce4ef;border-radius:11px;padding:12px;margin:10px 0}.meta{display:flex;gap:6px;flex-wrap:wrap}.pill{background:#edf2f8;border-radius:20px;padding:4px 8px;font-size:11px;color:#475569}.question p{font-weight:650;line-height:1.5}.option{display:block;border:1px solid #e1e7ef;border-radius:8px;padding:8px;margin:6px 0;font-weight:400;color:#172033}.option input{width:auto}.answer{display:none;background:#effaf3;padding:9px;border-radius:8px;margin-top:8px}.answer.show{display:block}.links a{display:block;padding:10px 0;border-bottom:1px solid #edf1f6;color:#1755a3;text-decoration:none}.links a:last-child{border:0}.empty{border:1px dashed #bdc9d8;padding:15px;border-radius:10px;color:#64748b;text-align:center}.tag{font-size:11px;background:#e8f7ee;color:#16703b;padding:4px 8px;border-radius:20px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}@media(max-width:620px){.subjects,.topics,.grid{grid-template-columns:1fr}.hero{font-size:23px}}
+</style></head>
+<body><header><div class="wrap"><div class="brand">HARYANA STAFF SELECTION COMMISSION</div><div class="hero">HSSC PYQ MASTER</div><div class="sub">Group C + Group D · Verified PYQ · Topic-wise Practice</div></div></header>
 <main>
-<section id="home" class="active">
-<h2>Welcome to HSSC PYQ Master</h2>
-<div class="grid">
-<div class="card"><div class="muted">Group C Papers</div><div class="big">सूची</div></div>
-<div class="card"><div class="muted">Group D Papers</div><div class="big">सूची</div></div>
-</div>
-<div class="card">
-<h3>अपना Group चुनें</h3>
-<div class="grid">
-<button class="primary" onclick="showGroup('C')">GROUP C</button>
-<button class="primary" onclick="showGroup('D')">GROUP D</button>
-</div>
-</div>
-<div id="paperArea" class="card" style="display:none">
-<h2 id="groupTitle"></h2>
-<p class="muted">परीक्षा और शिफ्ट की सूची</p>
-<div id="paperList"></div>
-</div>
-<div class="note">नोट: सूची में पेपर का लिंक उपलब्ध होना और ऑनलाइन Mock Test के प्रश्न उपलब्ध होना अलग-अलग बातें हैं। केवल सत्यापित प्रश्नों से ही Mock Test बनेगा।</div>
-</section>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2>आपका प्रश्न बैंक</h2><span class="tag">पहला सत्यापित बैच</span></div><div class="stats"><div class="stat"><b id="nq">0</b><span>टूल में प्रश्न</span></div><div class="stat"><b id="nt">0</b><span>सिलेबस टॉपिक्स</span></div><div class="stat"><b>2025</b><span>अभी शामिल नवीनतम आधिकारिक बैच</span></div></div><p class="muted">प्रश्न बैंक में HSSC CET Group C 2025 के प्रश्न और HSSC Group D 2018 के मूल प्रश्नपत्र से निकाले गए प्रश्न शामिल हैं। कुछ पुराने स्कैन में उत्तर-चिह्न अस्पष्ट हैं; ऐसे प्रश्नों को अलग से अनिश्चित चिह्नित किया गया है।</p></section>
+<section class="panel"><h2>विषय और सभी टॉपिक्स</h2><p class="muted">विषय खोलें और टॉपिक चुनें। जिस टॉपिक में अभी प्रश्न उपलब्ध नहीं हैं, वहाँ ऐसा साफ बताया जाएगा।</p><div id="subjects" class="subjects"></div></section>
+<section class="panel" id="practice"><h2>प्रश्न अभ्यास</h2><div class="grid"><div><label>परीक्षा फिल्टर</label><select id="exam"><option value="All">सभी</option><option>Group C</option><option>Group D</option></select></div><div><label>वर्ष फिल्टर</label><select id="year"><option value="All">सभी वर्ष</option><option>2025</option><option>2018</option></select></div></div><p id="selected" class="muted">ऊपर से कोई टॉपिक चुनें।</p><div id="questions"><div class="empty">टॉपिक चुनने के बाद प्रश्न यहाँ दिखाई देंगे।</div></div></section>
 
-<section id="topics">
-<h2>Topic-wise PYQ</h2>
-<div class="card">
-<p>विषय चुनें</p>
-<select id="subject">
-<option>Haryana GK</option><option>General Studies</option>
-<option>Reasoning</option><option>Maths</option>
-<option>Hindi</option><option>English</option>
-</select>
-<p class="muted">टॉपिक और प्रश्नों की सूची वास्तविक पेपरों से डेटा जोड़ने के बाद दिखाई जाएगी।</p>
-</div>
-</section>
-
-<section id="reports">
-<h2>Reports</h2>
-<div class="card">
-<p>अभी कोई Mock Test रिकॉर्ड उपलब्ध नहीं है।</p>
-<p class="muted">टेस्ट पूरे होने के बाद स्कोर और प्रदर्शन यहाँ दिखाई देगा।</p>
-</div>
-</section>
-
-<section id="settings">
-<h2>Settings</h2>
-<div class="card">
-<p>पेपर के मूल प्रश्नों की संख्या ही रखी जाएगी।</p>
-<p>गलत उत्तर और बिना उत्तर के अंक संबंधित परीक्षा के मूल नियमों के अनुसार रखे जाएँगे।</p>
-</div>
-</section>
+<section class="panel" id="mocktest"><h2>Mock Test दें – Group C / Group D</h2><p class="muted">यहाँ उपलब्ध प्रश्नों से अभ्यास टेस्ट बनेगा। प्रश्नों की संख्या उपलब्ध डेटाबेस के अनुसार होगी; इसे पूरे आधिकारिक पेपर के बराबर न मानें।</p><div class="grid"><div><label>अपनी परीक्षा चुनें</label><select id="mockGroup"><option>Group C</option><option>Group D</option></select></div><div><label>टेस्ट का समय</label><select id="mockMinutes"><option value="15">15 मिनट</option><option value="30" selected>30 मिनट</option><option value="60">60 मिनट</option></select></div></div><p class="row"><button id="startMock">Mock Test शुरू करें</button><span class="muted" id="mockAvailable"></span></p><div id="mockArea"></div></section>
+<section class="panel"><h2>पुराने HSSC पेपर – स्रोत लाइब्रेरी</h2><p class="muted">इन पेजों पर उपलब्ध पेपर खोलकर मूल प्रश्न पुस्तिका भी पढ़ सकते हैं। टूल में अभी हर पेपर का हर प्रश्न टॉपिक के अनुसार दर्ज नहीं हुआ है।</p><div class="links">
+<a href="https://hssc.gov.in/file/ac1f26ae-978d-1fb5-8198-575d838e0050/publicNotice" target="_blank">2025 Group C – 26 जुलाई Morning Shift (Official HSSC PDF)</a>
+<a href="https://hssc.gov.in/file/ac1f26ae-978d-1fb5-8198-575d838e0052/publicNotice" target="_blank">2025 Group C – 26 जुलाई Evening Shift (Official HSSC PDF)</a>
+<a href="https://hssc.gov.in/file/ac1f26ae-978d-1fb5-8198-575fcef70054/publicNotice" target="_blank">2025 Group C – 27 जुलाई Morning Shift (Official HSSC PDF)</a>
+<a href="https://hssc.gov.in/file/ac1f26ae-978d-1fb5-8198-575f0a0ef0056/publicNotice" target="_blank">2025 Group C – 27 जुलाई Evening Shift (Official HSSC PDF)</a>
+<a href="https://www.examsiri.com/stategovt/Haryana/haryana-cet-group-c" target="_blank">Haryana CET Group C – 83 पेपरों की सूची (विभिन्न वर्ष)</a>
+<a href="https://www.sarkarinetwork.com/hssc-cet-question-paper/" target="_blank">Group C 2025, Mains 2023–24 और Group D 2023 पेपर सूची</a>
+<a href="https://www.careerpower.in/hssc-cet-previous-year-question-papers.html" target="_blank">HSSC Group C और Group D – पुराने पेपरों की सूची</a>
+<a href="https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf" target="_blank">HSSC Group D 2018 – प्रश्न पत्र PDF</a>
+</div></section>
+<section class="panel"><h2>अपने सत्यापित प्रश्न जोड़ें</h2><p class="muted">मूल पेपर देखकर प्रश्न जोड़ें। ये इसी डिवाइस के ब्राउज़र में सेव होंगे।</p><div class="grid"><div><label>विषय</label><select id="addSub"></select></div><div><label>टॉपिक</label><select id="addTop"></select></div><div><label>परीक्षा</label><select id="addExam"><option>Group C</option><option>Group D</option></select></div><div><label>वर्ष</label><input id="addYear" placeholder="जैसे 2023"></div><div><label>शिफ्ट / सेट</label><input id="addShift" placeholder="जैसे Shift 1, Set A"></div><div><label>मूल पेपर का लिंक</label><input id="addSource" placeholder="PDF URL"></div></div><label>प्रश्न</label><textarea id="addQ" rows="3"></textarea><div class="grid"><div><label>विकल्प A</label><input id="o0"></div><div><label>विकल्प B</label><input id="o1"></div><div><label>विकल्प C</label><input id="o2"></div><div><label>विकल्प D</label><input id="o3"></div></div><div class="grid"><div><label>सही विकल्प</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><div><label>व्याख्या</label><input id="explain"></div></div><p><button id="save">प्रश्न सेव करें</button> <button class="secondary" id="backup">बैकअप डाउनलोड</button></p></section>
+<p class="muted">महत्वपूर्ण: यह कोई complete archive होने का दावा नहीं करता। अभी 2025 official paper से निकाले और provisional key से मिलाए गए शुरुआती प्रश्न जोड़े गए हैं। जहाँ प्रश्न नहीं हैं, वहाँ खाली/अपूर्ण डेटाबेस को छिपाया नहीं गया है।</p>
 </main>
-
 <script>
-const papers={
-D:[
-{year:2018,name:"HSSC Group D",date:"10 November 2018",shift:"Shift 1",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
-{year:2018,name:"HSSC Group D",date:"10 November 2018",shift:"Shift 2",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
-{year:2018,name:"HSSC Group D",date:"17 November 2018",shift:"Shift 1",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
-{year:2018,name:"HSSC Group D",date:"17 November 2018",shift:"Shift 2",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
-{year:2018,name:"HSSC Group D",date:"18 November 2018",shift:"Shift 1",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
-{year:2018,name:"HSSC Group D",date:"18 November 2018",shift:"Shift 2",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
-{year:2023,name:"HSSC CET Group D",date:"21 October 2023",shift:"Shift 1",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
-{year:2023,name:"HSSC CET Group D",date:"21 October 2023",shift:"Shift 2",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
-{year:2023,name:"HSSC CET Group D",date:"22 October 2023",shift:"Shift 1",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"},
-{year:2023,name:"HSSC CET Group D",date:"22 October 2023",shift:"Shift 2",url:"https://www.adda247.com/jobs/haryana-cet-group-d-previous-year-paper/"}
-],
-C:[
-{year:2022,name:"HSSC CET Group C",date:"5–6 November 2022",shift:"Paper collection",url:"https://pyqsathi.com/exams/state/hssc-cet/previous-year-papers/"},
-{year:2025,name:"HSSC CET Group C",date:"26 July 2025",shift:"Morning Shift",url:"https://pyqsathi.com/exams/state/hssc-cet/previous-year-papers/"},
-{year:2025,name:"HSSC CET Group C",date:"26 July 2025",shift:"Evening Shift",url:"https://pyqsathi.com/exams/state/hssc-cet/previous-year-papers/"},
-{year:2025,name:"HSSC CET Group C",date:"27 July 2025",shift:"Morning Shift",url:"https://pyqsathi.com/exams/state/hssc-cet/previous-year-papers/"},
-{year:2025,name:"HSSC CET Group C",date:"27 July 2025",shift:"Evening Shift",url:"https://pyqsathi.com/exams/state/hssc-cet/previous-year-papers/"}
-]
+const syllabus={
+"Reasoning":["Alphabetical order","Series","Coding-decoding","Direction and distance","Order and ranking","Blood relation","Analogy","Classification","Clock","Calendar","Mirror image","Water image","Syllogism","Sitting arrangement","Inserting the missing characters","Statement and assumption","Statement and conclusion","Counting figures","Non-verbal series","Non-verbal analogy and classification"],
+"Quantitative Ability":["Number System","Simplification","Decimals","Fractions","Relationship between numbers","L.C.M.","H.C.F.","Ratio & Proportion","Percentage","Roots","Average","Profit & Loss","Discount","Simple Interest","Compound Interest","Mensuration","Partnership business","Mixture and Allegation","Time & Work","Time & Distance","Trigonometry","Basic Algebra","Geometry"],
+"English Language":["English Grammar","Spot the Error","Fill in the Blanks","Synonyms","Antonyms","Spellings / Detecting mis-spelt words","Idioms & Phrases","Improvement of Sentences","Active / Passive Voice","Direct / Indirect Narration","Shuffling of Sentence parts","Tenses"],
+"Hindi Language":["वर्ण","स्वर","व्यंजन","शब्द","संज्ञा","सर्वनाम","विशेषण","क्रिया","क्रिया विशेषण","वचन","लिंग","कारक","काल","तत्सम-तद्भव","अलंकार","विकारी शब्द","अविकारी शब्द","पद","पदबंध","मुहावरे","लोकोक्तियाँ","संधि","उपसर्ग","प्रत्यय","समास","पर्यायवाची","विलोम","अनेकार्थी शब्द","वाक्य शोधन","विराम चिह्न","अनेक शब्दों के लिए एक शब्द"],
+"Haryana GK":["History of Haryana","Literature of Haryana","Geography of Haryana","Economy of Haryana","Civics","Polity","Environment","Art","Culture","Customs","Society","Haryana Current Affairs","Important Events"]
 };
+const official="https://hssc.gov.in/file/ac1f26ae-978d-1fb5-8198-575d838e0050/publicNotice";
+const seed=[
+{subject:"Reasoning",topic:"Direction and distance",exam:"Group C",year:"2025",shift:"26 Jul · Morning · Set A · Q3",q:"You are facing the rising sun early morning. You turn 90° clockwise, then 45° anti-clockwise. Which direction are you facing now?",opts:["South-West","East","South","South-East"],correct:3,explain:"उगते सूर्य की ओर मुख = पूर्व। 90° clockwise = दक्षिण; फिर 45° anti-clockwise = दक्षिण-पूर्व।",source:official,verified:true},
+{subject:"Reasoning",topic:"Coding-decoding",exam:"Group C",year:"2025",shift:"26 Jul · Morning · Set A · Q4",q:"In a certain code, TEACHER is written as VGCEJGT. How would DULLARD be written in the same code?",opts:["FWNNBTE","FWNNCTF","FWNNCSF","FWNNCRE"],correct:1,explain:"हर अक्षर में 2 जोड़ें: D→F, U→W, L→N, L→N, A→C, R→T, D→F।",source:official,verified:true},
+{subject:"Haryana GK",topic:"History of Haryana",exam:"Group C",year:"2025",shift:"26 Jul · Morning · Set A · Q1",q:"1857 के विद्रोह के बाद अंग्रेजों ने बल्लभगढ़ राज्य पर कब्जा किया। इसका अंतिम शासक कौन था?",opts:["अजीत सिंह","गोपाल सिंह","नाहर सिंह","बलराम सिंह"],correct:2,explain:"आधिकारिक प्रश्न पुस्तिका में सही विकल्प C दिया गया है।",source:official,verified:true},
+{subject:"Haryana GK",topic:"Polity",exam:"Group C",year:"2025",shift:"26 Jul · Morning · Set A · Q5",q:"Which Article of the Indian Constitution facilitated the creation of Haryana as a separate state?",opts:["Article 239","Article 3","Article 1","Article 371"],correct:1,explain:"अनुच्छेद 3 संसद को नए राज्य के गठन तथा राज्यों की सीमाओं/नाम में परिवर्तन की शक्ति देता है।",source:official,verified:true},
+{subject:"Haryana GK",topic:"Art",exam:"Group C",year:"2025",shift:"26 Jul · Morning · Set A · Q8",q:"Pinjore Gardens (Yadavindra Gardens) in Haryana are an excellent example of which architectural style?",opts:["Indo-Saracenic","Rajput","British colonial","Mughal garden architecture"],correct:3,explain:"पिंजौर गार्डन मुगल उद्यान स्थापत्य शैली का उदाहरण है।",source:official,verified:true},
+{subject:"Haryana GK",topic:"Geography of Haryana",exam:"Group C",year:"2025",shift:"26 Jul · Morning · Set A · Q9",q:"Which of the following parks/sanctuaries in Haryana is a Ramsar site?",opts:["Nahar Wildlife Sanctuary","Sultanpur National Park","Abubshahar Wildlife Sanctuary","Kalesar National Park"],correct:1,explain:"सुल्तानपुर राष्ट्रीय उद्यान हरियाणा का Ramsar स्थल है।",source:official,verified:true},
+{subject:"Quantitative Ability",topic:"Percentage",exam:"Group C",year:"2025",shift:"26 Jul · Morning · Set A · Q10",q:"Arun's salary is 25% more than Bishnoi's. Charan earns 40% less than Arun. Deepak earns 30% more than Bishnoi. By how much is Deepak's salary more than Charan's?",opts:["53.33%","62.25%","66.67%","73.33%"],correct:3,explain:"Bishnoi=100 मानें। Arun=125, Charan=75, Deepak=130। अंतर 55; 55/75×100 = 73.33%。",source:official,verified:true},
+{subject:"Quantitative Ability",topic:"Mensuration",exam:"Group C",year:"2025",shift:"26 Jul · Morning · Set A · Q12",q:"A solid metal cube of side 14 cm is melted and recast into smaller spheres of radius 1 cm. How many such spheres can be formed?",opts:["535","655","612","724"],correct:1,explain:"घन का आयतन 14³ = 2744 cm³। एक गोले का आयतन 4π/3 cm³; अनुपात लगभग 655 है। आधिकारिक provisional key में B है।",source:official,verified:true},
+{subject:"Quantitative Ability",topic:"Average",exam:"Group C",year:"2025",shift:"26 Jul · Morning · Set A · Q14",q:"The average weight of 6 boys is 50 kg. A 7th boy joins and the new average increases by 4%. Later, an 8th boy joins and the average increases by 1 kg. What is the weight of the 8th boy?",opts:["62 kg","56 kg","57 kg","60 kg"],correct:3,explain:"पहले कुल 300 kg। 7 लड़कों का औसत 52 kg, कुल 364 kg। 8 लड़कों का औसत 53 kg, कुल 424 kg। आठवें का वजन 424−364 = 60 kg।",source:official,verified:true}
+,{subject:"Reasoning",topic:"Classification",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q14",q:"Find the number which is not like the other three: 64, 125, 220, 343.",opts:["64","125","220","343"],correct:2,explain:"64, 125 और 343 पूर्ण घन हैं (4³, 5³, 7³); 220 पूर्ण घन नहीं है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Reasoning",topic:"Series",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q58",q:"श्रृंखला में अगली संख्या ज्ञात करें: 3, 5, 10, 12, 24, ?",opts:["22","23","25","26"],correct:3,explain:"क्रमशः +2, ×2, +2, ×2, +2: 24 + 2 = 26।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Reasoning",topic:"Calendar",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q68",q:"यदि 11 नवंबर रविवार था, तो उसी वर्ष 27 नवंबर कौन-सा दिन होगा?",opts:["गुरुवार","बुधवार","मंगलवार","इनमें से कोई नहीं"],correct:2,explain:"27 नवंबर, 11 नवंबर के 16 दिन बाद है। 16 को 7 से भाग देने पर शेष 2; रविवार से दो दिन बाद मंगलवार।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Quantitative Ability",topic:"Basic Algebra",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q17",q:"समीकरण 4x² − 4a²x + (a⁴ − b⁴) = 0 के मूल क्या हैं?",opts:["(a²−b²)/2 और (a²+b²)/2","a+b और a−b","2a²b+b² और 2ab","0 और 0"],correct:0,explain:"द्विघात सूत्र से विविक्तकर 16b⁴ आता है। मूल (a² ± b²)/2 हैं।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Quantitative Ability",topic:"Number System",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q63",q:"दो अंकों की संख्या और उसके अंकों को उलटने पर बनी संख्या का योग 121 है तथा दोनों अंकों का अंतर 3 है। संख्या कौन-सी है?",opts:["47 या 74","37 या 73","25 या 52","इनमें से कोई नहीं"],correct:0,explain:"दहाई और इकाई अंकों का योग 11 है और अंतर 3; अंक 7 और 4 होंगे। इसलिए संख्या 47 या 74।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Quantitative Ability",topic:"Mensuration",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q65",q:"4 cm भुजा वाले वर्ग में अंतर्लिखित वृत्त का क्षेत्रफल क्या होगा?",opts:["π cm²","2π cm²","3π cm²","4π cm²"],correct:3,explain:"वृत्त का व्यास 4 cm, अतः त्रिज्या 2 cm। क्षेत्रफल πr² = 4π cm² (विकल्प D)। स्कैन में B पर निशान दिखता है, इसलिए पेपर की छपी/लिखी मार्किंग और गणितीय उत्तर में अंतर है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:false},
+{subject:"Haryana GK",topic:"Geography of Haryana",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q1",q:"कालका विधानसभा क्षेत्र किस जिले के अंतर्गत आता है?",opts:["अंबाला","पंचकूला","रोहतक","करनाल"],correct:1,explain:"कालका हरियाणा के पंचकूला जिले में स्थित है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"Geography of Haryana",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q2",q:"कौन-सी नदी सप्त-सिंधु क्षेत्र का भाग मानी जाती है?",opts:["यमुना","सरस्वती","मार्कंडा","साहिबी"],correct:2,explain:"दिए गए प्रश्नपत्र के हिंदी भाग में विकल्प C (मार्कंडा) चिह्नित है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"Environment",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q3",q:"हरियाणा ने सतत विकास को बढ़ावा देने के लिए वन नीति किस वर्ष विकसित की?",opts:["2006","2016","2014","2018"],correct:0,explain:"प्रश्नपत्र में 2006 विकल्प चिह्नित है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"Art",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q4",q:"पिंजौर गार्डन को किस नाम से भी जाना जाता है?",opts:["वृंदावन","यादविंद्र गार्डन","नंदनवन","रोज गार्डन"],correct:1,explain:"पिंजौर गार्डन को यादविंद्र गार्डन भी कहा जाता है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"Geography of Haryana",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q5",q:"प्रश्नपत्र के अनुसार हरियाणा में मुख्य मृदा समस्या क्या बताई गई है?",opts:["सूखा","मृदा अपरदन","भूकंप","बाढ़"],correct:0,explain:"उपलब्ध प्रश्नपत्र की हिंदी प्रति में विकल्प A (सूखा) चिह्नित है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"History of Haryana",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q7",q:"हरियाणा शब्द 'आर्यन' से निकला है—यह मत किसने दिया?",opts:["डॉ. एच. आर. गुप्ता","राहुल सांकृत्यायन","सतीश द्विवेदी","चाहमान"],correct:3,explain:"प्रश्नपत्र में विकल्प D (चाहमान) चिह्नित है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"History of Haryana",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q12",q:"हरियाणा के इतिहास के साक्ष्य निम्नलिखित में से कहाँ नहीं पाए गए?",opts:["अशोक स्तंभ","चनेती स्तूप","साँची स्तूप","थानेसर स्तूप"],correct:2,explain:"प्रश्नपत्र में विकल्प C (साँची स्तूप) चिह्नित है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"History of Haryana",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q15",q:"वैदिक काल में हरियाणा किस पौराणिक वंश की मातृभूमि माना गया?",opts:["मुगल","स्लेव","भरत","निजाम"],correct:2,explain:"प्रश्नपत्र में भरत वंश विकल्प दिया गया है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"Polity",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q16",q:"मौलिक कर्तव्यों पर सिफारिश देने के लिए कौन-सी समिति गठित की गई थी?",opts:["गाडगिल समिति","स्वर्ण सिंह समिति","संथानम समिति","जे. एस. वर्मा समिति"],correct:1,explain:"मौलिक कर्तव्यों को संविधान में जोड़ने की सिफारिश स्वर्ण सिंह समिति ने की थी।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"History of Haryana",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q18",q:"हरियाणा में हड़प्पा सभ्यता के किस स्थल से राजा का मुकुट मिलने का उल्लेख प्रश्न में है?",opts:["बनावली","राखीगढ़ी","कुनाल","अग्रोहा"],correct:2,explain:"यह प्रश्न 2018 के Group D पेपर में पूछा गया था। दिए गए उत्तर को आगे आधिकारिक उत्तर-कुंजी से पुनः मिलाना चाहिए।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:false},
+{subject:"Haryana GK",topic:"Literature of Haryana",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q61",q:"सुंदर दास कौन थे?",opts:["जैन कवि","हिंदी कवि","हरियाणवी","उर्दू कवि"],correct:1,explain:"प्रश्नपत्र में विकल्प B (हिंदी कवि) चिह्नित है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"History of Haryana",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q62",q:"लाला लाजपत राय ने हरियाणा के किस जिले से स्वदेशी आंदोलन में भाग लिया?",opts:["सोनीपत","पानीपत","हिसार","रोहतक"],correct:2,explain:"प्रश्नपत्र में हिसार विकल्प चिह्नित है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"English Language",topic:"Active / Passive Voice",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q69",q:"Change the voice: “They had not done their work.”",opts:["Their work had not been done by them.","Their work was not done by them.","They have not done their work.","Their work is not done by them."],correct:0,explain:"Past perfect passive: object + had not been + past participle + by + subject.",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true}
+,
 
-function page(id,btn){
-document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-if(btn)btn.classList.add("active");
-}
-function showGroup(g){
-const data=papers[g];
-document.getElementById("paperArea").style.display="block";
-document.getElementById("groupTitle").textContent="HSSC Group "+g+" – All Papers";
-document.getElementById("paperList").innerHTML=data.map((p,i)=>`
-<div class="card exam">
-<div>
-<b>${p.name}</b>
-<div class="muted">${p.date} • ${p.shift}</div>
-<span class="badge">${p.year}</span>
-</div>
-<a href="${p.url}" target="_blank" rel="noopener"><button>Paper देखें</button></a>
-</div>`).join("");
-}
-</script>
-</body>
-</html>
+{subject:"Reasoning",topic:"Classification",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q14",q:"वह संख्या ज्ञात करें जो अन्य तीन संख्याओं से भिन्न है।",opts:["64","125","220","343"],correct:2,explain:"64 = 4³, 125 = 5³ और 343 = 7³ पूर्ण घन हैं; 220 पूर्ण घन नहीं है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"History of Haryana",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q15",q:"वैदिक काल में हरियाणा किस पौराणिक वंश की मातृभूमि माना गया?",opts:["मुगल","स्लेव","भरत","निजाम"],correct:2,explain:"प्रश्नपत्र में सही विकल्प भरत वंश है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"Polity",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q16",q:"मौलिक कर्तव्यों पर सिफारिश देने के लिए कौन-सी समिति गठित की गई थी?",opts:["गाडगिल समिति","स्वर्ण सिंह समिति","संथानम समिति","जे. एस. वर्मा समिति"],correct:1,explain:"मौलिक कर्तव्यों को संविधान में जोड़ने की सिफारिश स्वर्ण सिंह समिति ने की थी।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Quantitative Ability",topic:"Basic Algebra",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q17",q:"समीकरण 4x² − 4a²x + (a⁴ − b⁴) = 0 के मूल क्या हैं?",opts:["(a²−b²)/2 और (a²+b²)/2","a+b और a−b","2a²b+b² और 2ab","0 और 0"],correct:0,explain:"द्विघात सूत्र से x = [4a² ± √(16a⁴−16(a⁴−b⁴))]/8 = [4a² ± 4b²]/8, अतः मूल (a²+b²)/2 और (a²−b²)/2 हैं।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"Polity",exam:"Group D",year:"2018",shift:"Group D · Paper 4/2018 · Q19",q:"संविधान के कौन-से प्रावधान भारतीय राज्य के धर्मनिरपेक्ष स्वरूप को दर्शाते हैं? 1. प्रस्तावना 2. राज्य के नीति-निदेशक तत्व 3. मौलिक अधिकार",opts:["1 और 3","1 और 2","उपरोक्त सभी","2 और 3"],correct:2,explain:"प्रस्तावना, नीति-निदेशक तत्व और मौलिक अधिकार—तीनों में धर्मनिरपेक्षता का संवैधानिक आधार मिलता है।",source:"https://www.haryanajobs.org/wp-content/uploads/2020/06/HSSC-Group-D-18-E-Question-Paper.pdf",verified:true},
+{subject:"Reasoning",topic:"Classification",exam:"Group D",year:"2018",shift:"11 Nov 2018 · Evening · Q34",q:"निम्नलिखित में से अन्य तीन से भिन्न शब्द चुनिए।",opts:["Teacher","Doctor","Engineer","Housewife"],correct:3,explain:"Teacher, Doctor और Engineer पेशेवर पद हैं; Housewife अलग श्रेणी में है।",source:"https://quicksarkari.com/wp-content/uploads/2025/07/HSSC-Group-D-Question-Paper-11-Nov-2018-Evening-Shift.pdf",verified:true},
+{subject:"Quantitative Ability",topic:"Basic Algebra",exam:"Group D",year:"2018",shift:"10 Nov 2018 · Evening · Q63",q:"यदि p(x) = 2x² + 3x − 3a का एक शून्य −3 है, तो a का मान क्या है?",opts:["2","−1","0","3"],correct:3,explain:"p(−3)=0 ⇒ 2(9)+3(−3)−3a=0 ⇒ 18−9−3a=0 ⇒ a=3।",source:"https://pdf.cclchapter.com/wp-content/uploads/2025/08/HSSC-Group-D-Paper-10-Nov-2018-Evening.pdf",verified:true},
+{subject:"Haryana GK",topic:"Polity",exam:"Group D",year:"2018",shift:"10 Nov 2018 · Evening · Q65",q:"हरियाणा विधानसभा भवन कहाँ स्थित है?",opts:["रोहतक","अंबाला","चंडीगढ़","पानीपत"],correct:2,explain:"हरियाणा विधानसभा भवन चंडीगढ़ में स्थित है।",source:"https://pdf.cclchapter.com/wp-content/uploads/2025/08/HSSC-Group-D-Paper-10-Nov-2018-Evening.pdf",verified:true},
+{subject:"Reasoning",topic:"Coding-decoding",exam:"Group C",year:"2025",shift:"27 Jul · Evening · Q68",q:"एक कोड में BASKET को 5$3%#1 और TRIED को 14★#2 लिखा जाता है। उसी कोड में SKIRT कैसे लिखा जाएगा?",opts:["3%#41","3%★41","3★%041","3#4%1"],correct:1,explain:"दिए गए दोनों शब्दों में अक्षरों के समान कोड-चिह्न मिलाकर SKIRT का क्रम 3%★41 बनता है।",source:"https://sarkari.network/wp-content/uploads/HSSC-CET-Group-C-27-July-2025-2nd-Shift-Exam-Question-Paper.pdf",verified:true},
+{subject:"Haryana GK",topic:"History of Haryana",exam:"Group C",year:"2025",shift:"27 Jul · Evening · Q69",q:"सर्किट हाउस को हरियाणा के राज्यपाल के निवास-सह-कार्यालय में बदलकर राजभवन किस वर्ष बनाया गया?",opts:["1956","1976","1966","1986"],correct:1,explain:"प्रश्नपत्र में सही विकल्प 1976 दिया गया है।",source:"https://sarkari.network/wp-content/uploads/HSSC-CET-Group-C-27-July-2025-2nd-Shift-Exam-Question-Paper.pdf",verified:true}
+
+];
+let bank=JSON.parse(localStorage.getItem("hssc_extra")||"[]");let active=null;
+const $=id=>document.getElementById(id),all=()=>seed.concat(bank);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderSubjects(){$("subjects").innerHTML=Object.entries(syllabus).map(([s,ts],i)=>`<details class="subject" ${i===0?"open":""}><summary>${s} · ${ts.length} टॉपिक्स</summary><div class="topics">${ts.map(t=>`<button class="topic" data-s="${esc(s)}" data-t="${esc(t)}">${esc(t)} <span style="color:#64748b">(${all().filter(q=>q.subject===s&&q.topic===t).length})</span></button>`).join("")}</div></details>`).join("");document.querySelectorAll(".topic").forEach(b=>b.onclick=()=>choose(b.dataset.s,b.dataset.t))}
+function choose(s,t){active={s,t};$("selected").textContent=s+" → "+t;document.querySelectorAll(".topic").forEach(b=>b.classList.toggle("active",b.dataset.s===s&&b.dataset.t===t));renderQuestions();$("practice").scrollIntoView({behavior:"smooth"})}
+function renderQuestions(){if(!active)return;let qs=all().filter(q=>q.subject===active.s&&q.topic===active.t&&($("exam").value==="All"||q.exam===$("exam").value)&&($("year").value==="All"||q.year===$("year").value));$("questions").innerHTML=qs.length?qs.map((q,i)=>`<article class="question"><div class="meta"><span class="pill">${esc(q.exam)} · ${esc(q.year)}</span><span class="pill">${esc(q.shift)}</span><span class="pill">${q.verified?"Official PDF + provisional key":"User-added"}</span></div><p>${i+1}. ${esc(q.q)}</p>${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="q${esc(q.shift)}${i}" value="${j}"> ${"ABCD"[j]}. ${esc(o)}</label>`).join("")}<button class="secondary" onclick="answer(this,${q.correct},'${esc(q.explain).replaceAll("'","&#39;")}')">उत्तर जाँचें</button><div class="answer"></div><p class="muted"><a href="${esc(q.source)}" target="_blank">मूल प्रश्न पत्र / स्रोत खोलें</a></p></article>`).join(""):`<div class="empty">इस टॉपिक के लिए अभी टूल में सत्यापित प्रश्न उपलब्ध नहीं हैं। नीचे Source Library में मूल पेपर खोलें; डेटाबेस में प्रश्न जोड़ने का काम जारी रहेगा।</div>`}
+window.answer=(btn,correct,explain)=>{let card=btn.parentElement,sel=card.querySelector("input:checked"),box=card.querySelector(".answer");if(!sel){alert("पहले उत्तर चुनें।");return}box.classList.add("show");box.innerHTML="आपका उत्तर: "+ "ABCD"[+sel.value]+"<br>सही उत्तर: "+ "ABCD"[correct]+"<br>"+explain};
+$("exam").onchange=renderQuestions;$("year").onchange=renderQuestions;
+$("addSub").innerHTML=Object.keys(syllabus).map(s=>`<option>${s}</option>`).join("");function fillAddTopics(){$("addTop").innerHTML=syllabus[$("addSub").value].map(t=>`<option>${esc(t)}</option>`).join("")}fillAddTopics();$("addSub").onchange=fillAddTopics;
+$("save").onclick=()=>{let opts=[0,1,2,3].map(i=>$("o"+i).value.trim());if(!$("addQ").value.trim()||opts.some(x=>!x)){alert("प्रश्न और चारों विकल्प भरें।");return}bank.push({subject:$("addSub").value,topic:$("addTop").value,exam:$("addExam").value,year:$("addYear").value,shift:$("addShift").value,q:$("addQ").value,opts,correct:+$("correct").value,explain:$("explain").value,source:$("addSource").value,verified:false});localStorage.setItem("hssc_extra",JSON.stringify(bank));alert("आपका प्रश्न सेव हो गया।");renderSubjects();if(active)renderQuestions();["addYear","addShift","addSource","addQ","o0","o1","o2","o3","explain"].forEach(id=>$(id).value="")};
+$("backup").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(bank,null,2)],{type:"application/json"}));a.href=u;a.download="HSSC-extra-questions.json";a.click();URL.revokeObjectURL(u)};
+
+let mockQs=[],mockAnswers={},mockTimer=null,mockEnd=0;
+function mockPool(){return all().filter(q=>q.exam===$("mockGroup").value)}
+function updateMockCount(){let n=mockPool().length;$("mockAvailable").textContent=`अभी इस ग्रुप के ${n} प्रश्न उपलब्ध हैं।`}
+$("mockGroup").onchange=updateMockCount;updateMockCount();
+$("startMock").onclick=()=>{let pool=mockPool();if(!pool.length){alert("इस ग्रुप के लिए अभी प्रश्न उपलब्ध नहीं हैं।");return}mockQs=[...pool].sort(()=>Math.random()-.5);mockAnswers={};let mins=+$ ("mockMinutes").value;mockEnd=Date.now()+mins*60000;$("mockArea").innerHTML=`<div class="row" style="justify-content:space-between"><b>${esc($("mockGroup").value)} अभ्यास टेस्ट · ${mockQs.length} प्रश्न</b><b id="mockClock">${mins}:00</b></div><div id="mockItems"></div><button id="submitMock">टेस्ट जमा करें</button>`+`<p class="muted">हर प्रश्न के लिए एक विकल्प चुनें। समय समाप्त होने पर टेस्ट अपने आप जमा हो जाएगा।</p>`;
+$("mockItems").innerHTML=mockQs.map((q,i)=>`<article class="question"><div class="meta"><span class="pill">प्रश्न ${i+1}/${mockQs.length}</span><span class="pill">${esc(q.year)} · ${esc(q.shift)}</span></div><p>${i+1}. ${esc(q.q)}</p>${q.opts.map((o,j)=>`<label class="option"><input type="radio" name="mq${i}" value="${j}"> ${"ABCD"[j]}. ${esc(o)}</label>`).join("")}</article>`).join("");
+mockQs.forEach((q,i)=>document.querySelectorAll(`input[name="mq${i}"]`).forEach(el=>el.onchange=()=>mockAnswers[i]=+el.value));$("submitMock").onclick=()=>finishMock(false);clearInterval(mockTimer);mockTimer=setInterval(()=>{let sec=Math.max(0,Math.ceil((mockEnd-Date.now())/1000));let el=$("mockClock");if(el)el.textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;if(sec<=0)finishMock(true)},500);$("mockArea").scrollIntoView({behavior:"smooth"})};
+function finishMock(auto){if(!mockQs.length||!$("mockItems"))return;clearInterval(mockTimer);let score=0,attempt=0;let rows=mockQs.map((q,i)=>{let a=mockAnswers[i];if(a!==undefined)attempt++;if(a===q.correct)score++;return `<article class="question"><p>${i+1}. ${esc(q.q)}</p><p>आपका उत्तर: <b>${a===undefined?"नहीं दिया":"ABCD"[a]}</b> · सही उत्तर: <b>${"ABCD"[q.correct]}</b></p><div class="answer show">${esc(q.explain||"व्याख्या उपलब्ध नहीं है।")}</div><span class="pill">${a===q.correct?"सही":a===undefined?"छूटा":"गलत"}</span></article>`}).join("");$("mockArea").innerHTML=`<h3>टेस्ट परिणाम ${auto?"(समय समाप्त)":""}</h3><div class="stats"><div class="stat"><b>${score}/${mockQs.length}</b><span>सही उत्तर</span></div><div class="stat"><b>${attempt}</b><span>Attempt किए</span></div><div class="stat"><b>${Math.round(score/mockQs.length*100)}%</b><span>सही प्रतिशत</span></div></div><h3>उत्तर और व्याख्या</h3>${rows}<button class="secondary" onclick="location.reload()">डैशबोर्ड पर वापस जाएँ</button>`;$("mockArea").scrollIntoView({behavior:"smooth"})}
+
+$("nq").textContent=all().length;$("nt").textContent=Object.values(syllabus).reduce((n,a)=>n+a.length,0);renderSubjects();
+</script><script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script></body></html>
