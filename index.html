@@ -5,167 +5,160 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HSSC PYQ MASTER</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--ink:#182033;--muted:#68738a;--brand:#3157d5;--brand2:#6d4be8;--line:#e5e9f2;--good:#16834b;--bad:#c43d4d}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#182033;--muted:#68738a;--brand:#3157d5;--line:#e5e9f2;--good:#16834b;--bad:#c43d4d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Devanagari",sans-serif;color:var(--ink)}
 header{background:linear-gradient(120deg,#182c68,#4934a8);color:white;padding:24px 18px}
 .wrap{max-width:1050px;margin:auto}header h1{margin:0;font-size:25px}header p{margin:7px 0 0;color:#e0e6ff}
-main{max-width:1050px;margin:20px auto;padding:0 14px}.tabs,.row{display:flex;gap:10px;flex-wrap:wrap}
+main{max-width:1050px;margin:20px auto;padding:0 14px}.row,.tabs{display:flex;gap:10px;flex-wrap:wrap}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:15px;box-shadow:0 5px 18px #1c2c5510}
 h2{font-size:19px;margin:0 0 13px}h3{margin:0 0 10px;font-size:17px}
-button,select{font:inherit;border-radius:10px;padding:12px 15px;border:1px solid var(--line);background:white;color:var(--ink)}
+button,select,input{font:inherit;border-radius:10px;padding:12px 15px;border:1px solid var(--line);background:white;color:var(--ink)}
 button{cursor:pointer;font-weight:700}button.primary{background:var(--brand);color:white;border-color:var(--brand)}button.active{background:#e9edff;border-color:var(--brand);color:var(--brand)}
 button:disabled{opacity:.45;cursor:not-allowed}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
 select{min-width:150px;flex:1}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{background:#f6f7ff;border-radius:12px;padding:14px}.stat b{display:block;font-size:23px;color:var(--brand);margin-bottom:4px}
 .question{font-size:18px;line-height:1.55;margin:10px 0 16px}.option{display:block;width:100%;text-align:left;margin:9px 0;padding:13px;border:1px solid var(--line);border-radius:11px;background:#fff;font-weight:500}
-.option.selected{border:2px solid var(--brand);background:#f0f3ff}.option.correct{border-color:var(--good);background:#edfff5}.option.wrong{border-color:var(--bad);background:#fff0f1}
+.option.selected{border:2px solid var(--brand);background:#f0f3ff}
 .topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .progress{height:8px;background:#e8ebf3;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--brand);width:0}
 .grid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:12px}.qnum{padding:8px 0;text-align:center;border:1px solid var(--line);border-radius:7px;font-size:12px;background:white}.qnum.done{background:#e5edff;border-color:#8ba3ff}
 .result{text-align:center;padding:22px}.score{font-size:46px;color:var(--brand);font-weight:800}
 .topic-list{display:flex;gap:8px;flex-wrap:wrap}.topic-list button{font-size:14px}
 footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+.notice{padding:12px;border-radius:10px;background:#fff8e7;border:1px solid #f0dfad;color:#765b12;font-size:13px}
+.review-item{padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:600px){header h1{font-size:21px}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(8,1fr)}.card{padding:14px}.question{font-size:16px}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>HSSC PYQ MASTER</h1><p>Group C & Group D • Mock Test • Topic Wise Practice</p></div></header>
+<header><div class="wrap"><h1>HSSC PYQ MASTER</h1><p>Group C & Group D • 100 प्रश्न Mock Test • Topic Wise Practice</p></div></header>
 <main>
 <section id="home">
  <div class="card">
-  <h2>अपना टेस्ट चुनें</h2>
-  <div class="row" id="groupBtns">
-   <button class="active" data-group="C">Group C</button><button data-group="D">Group D</button>
-  </div>
-  <p class="muted">पहले Group चुनें, फिर Mock Test या Topic Wise Practice शुरू करें।</p>
+  <h2>अपना Group चुनें</h2>
+  <div class="row" id="groupBtns"><button class="active" data-group="C">Group C</button><button data-group="D">Group D</button></div>
+  <p class="muted">Group बदलने पर उसी Group के प्रश्न और विषय दिखाई देंगे।</p>
  </div>
  <div class="stats">
+  <div class="stat"><b id="totalCount">0</b><span>कुल उपलब्ध प्रश्न</span></div>
   <div class="stat"><b>100</b><span>Mock Test प्रश्न</span></div>
-  <div class="stat"><b>1 अंक</b><span>हर सही उत्तर</span></div>
-  <div class="stat"><b>2 मोड</b><span>Mock + Topic Wise</span></div>
+  <div class="stat"><b id="topicCount">0</b><span>उपलब्ध विषय</span></div>
  </div>
  <div class="card">
-  <h2>Mock Test</h2>
-  <p>100 प्रश्नों का टेस्ट। सभी प्रश्न हल करने के बाद Submit करें और अपना परिणाम देखें।</p>
-  <button class="primary" id="mockBtn">100 प्रश्नों का Mock Test शुरू करें</button>
-  <p class="muted" id="mockInfo"></p>
+  <h2>Mock Test</h2><p>चुने हुए Group के प्रश्न बैंक से 100 प्रश्नों का टेस्ट बनेगा। हर सही उत्तर का 1 अंक।</p>
+  <button class="primary" id="mockBtn" disabled>100 प्रश्नों का Mock Test शुरू करें</button>
+  <p class="muted" id="mockInfo">पहले प्रश्न बैंक जोड़ें। 100 से कम प्रश्न होने पर Mock Test शुरू नहीं होगा।</p>
  </div>
  <div class="card">
-  <h2>Topic Wise Practice</h2>
-  <p class="muted">अपना विषय चुनें और उस विषय के उपलब्ध प्रश्न हल करें।</p>
-  <div class="topic-list" id="topics"></div>
+  <h2>Topic Wise Practice</h2><p class="muted">विषय चुनकर उससे जुड़े सभी उपलब्ध प्रश्न हल करें।</p>
+  <div class="topic-list" id="topics"><span class="muted">अभी कोई प्रश्न उपलब्ध नहीं है।</span></div>
  </div>
  <div class="card">
-  <h2>अपना प्रश्न बैंक जोड़ें</h2>
-  <p class="muted">असली HSSC PYQ डालने के लिए नीचे दिए फॉर्मेट में JSON फाइल चुनें। प्रश्नों में group, topic, question, options और answer होना चाहिए।</p>
+  <h2>प्रश्न बैंक जोड़ें</h2>
+  <p class="muted">अपनी तैयार की हुई JSON प्रश्न-बैंक फाइल चुनें। प्रश्नों में group, topic, question, options और answer (0 से शुरू होने वाला विकल्प क्रमांक) होना चाहिए।</p>
   <input type="file" id="bankFile" accept=".json,application/json">
-  <p class="muted" id="bankStatus">अभी डेमो प्रश्न लोड हैं। अपनी JSON फाइल चुनने पर वे प्रश्न बैंक में जुड़ जाएंगे।</p>
-  <details><summary>JSON फाइल का नमूना देखें</summary>
+  <div class="row" style="margin-top:10px"><button id="clearBtn">इस ब्राउज़र से प्रश्न बैंक हटाएँ</button></div>
+  <p class="muted" id="bankStatus">कोई डेमो प्रश्न शामिल नहीं है। प्रश्न बैंक जोड़ने के बाद इसी ब्राउज़र में सेव रहेगा।</p>
+  <div class="notice">ध्यान दें: यह डैशबोर्ड प्रश्नों की सत्यता अपने-आप प्रमाणित नहीं करता। प्रत्येक उत्तर को HSSC की अंतिम/संशोधित आधिकारिक उत्तर-कुंजी से मिलाकर ही शामिल करें।</div>
+  <details style="margin-top:12px"><summary>JSON फॉर्मेट का नमूना</summary>
   <pre style="white-space:pre-wrap;font-size:12px">[
   {
     "group":"C",
     "topic":"हरियाणा GK",
-    "question":"हरियाणा राज्य का गठन किस वर्ष हुआ?",
-    "options":["1966","1956","197 Haryana","1971"],
+    "year":"2025",
+    "paper":"26 जुलाई 2025 - Shift 1",
+    "question":"यहाँ प्रश्न लिखें",
+    "options":["विकल्प A","विकल्प B","विकल्प C","विकल्प D"],
     "answer":0,
-    "explanation":"हरियाणा का गठन 1 नवंबर 1966 को हुआ।"
+    "explanation":"उत्तर का संक्षिप्त कारण"
   }
 ]</pre></details>
  </div>
-</section>
 
+ <div class="card" id="paperLibrary">
+  <h2>HSSC Paper Library – उपलब्ध पेपर और स्रोत</h2>
+  <p class="muted">यहाँ अभी तक खोजे गए पेपरों के डाउनलोड/स्रोत लिंक दिए गए हैं। कुछ लिंक संग्रह पेज हैं जहाँ से अलग-अलग शिफ्ट खुलती हैं।</p>
+  <div class="notice">महत्वपूर्ण: ये लिंक उपलब्ध स्रोतों तक पहुँच देते हैं; सभी सालों/शिफ्टों का पूरा संग्रह अभी सत्यापित नहीं है। इन लिंक से मिले प्रश्न अभी Mock Test में अपने-आप शामिल नहीं होते। प्रश्नों को आधिकारिक Final Answer Key से जाँचकर प्रश्न बैंक में जोड़ना बाकी है।</div>
+  <ol style="line-height:1.8;padding-left:22px"><li><a href="https://cdn-images.prepp.in/public/image/hssc-group-d-2018-question-paper-and-answer-key-pdfnov-10-2018-shift-1-1784714855.pdf" target="_blank" rel="noopener">2018 Group D – 10 Nov Shift 1 PDF</a></li><li><a href="https://prepp.in/hssc-group-d-exam/previous-year-question-paper" target="_blank" rel="noopener">2018 और 2023 Group D – Prepp collection</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-Clerk-Paper-2019.pdf" target="_blank" rel="noopener">2019 HSSC Clerk paper</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-Auditor-Paper-2019-Answer-Key.pdf" target="_blank" rel="noopener">2019 Auditor paper + answer key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-Fire-Station-Officer-Paper-2019-Answer-Key.pdf" target="_blank" rel="noopener">2019 Fire Station Officer paper + key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-JE-Electrical-Paper-2019-Answer-Key.pdf" target="_blank" rel="noopener">2019 JE Electrical paper + key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-Naib-Tehsildar-Paper-2019-Answer-Key.pdf" target="_blank" rel="noopener">2019 Naib Tehsildar paper + key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-ALM-Paper-2020-Answer-Key.pdf" target="_blank" rel="noopener">2020 ALM paper + key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-Computer-Operator-Paper-2020-Answer-Key.pdf" target="_blank" rel="noopener">2020 Computer Operator paper + key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-Junior-System-Engineer-Paper-2020-Answer-Key.pdf" target="_blank" rel="noopener">2020 Junior System Engineer paper + key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-LDC-Paper-2020-Answer-Key.pdf" target="_blank" rel="noopener">2020 LDC paper + key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-PTI-Paper-2020-Answer.pdf" target="_blank" rel="noopener">2020 PTI paper + key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-Section-Officer-Account-Paper-2020-Answer-Key.pdf" target="_blank" rel="noopener">2020 Section Officer Accounts paper + key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-Storekeeper-Paper-2020-Answer-Key.pdf" target="_blank" rel="noopener">2020 Storekeeper paper + key</a></li><li><a href="https://mseducationtv.com/wp-content/uploads/2025/05/HSSC-UDC-Field-Paper-2020-Answer-Key.pdf" target="_blank" rel="noopener">2020 UDC Field paper + key</a></li><li><a href="https://pyqsathi.com/exams/state/hssc-cet/2022/" target="_blank" rel="noopener">2022 CET Group C – four shifts</a></li><li><a href="https://prepp.in/hssc-group-d-exam/previous-year-question-paper" target="_blank" rel="noopener">2023 Group D – all shifts collection</a></li><li><a href="https://sarkarinetwork.com/hssc-cet-previous-year-question-paper/" target="_blank" rel="noopener">2023–2024 Group C papers list</a></li><li><a href="https://pyqsathi.com/exams/state/hssc-cet/2025/" target="_blank" rel="noopener">2025 CET Group C – all four shifts</a></li><li><a href="https://hssc.gov.in/file/ac1f26ae-978d-1fb5-8198-575d838e0050/publicNotice" target="_blank" rel="noopener">2025 CET 26 July Morning official PDF</a></li><li><a href="https://hssc.gov.in/file/ac1f26ae-978d-1fb5-8198-575e91ef0052/publicNotice" target="_blank" rel="noopener">2025 CET 26 July Evening official PDF</a></li><li><a href="https://hssc.gov.in/file/ac1f26ae-978d-1fb5-8198-575fcef70054/publicNotice" target="_blank" rel="noopener">2025 CET 27 July Morning official PDF</a></li><li><a href="https://hssc.gov.in/file/ac1f26ae-978d-1fb5-8198-5760a0ef0056/publicNotice" target="_blank" rel="noopener">2025 CET 27 July Evening official PDF</a></li></ol>
+ </div>
+</section>
 <section id="test" class="hidden">
  <div class="card">
   <div class="topline"><div><b id="testTitle">Mock Test</b><div class="muted" id="testSub"></div></div><button id="exitBtn">टेस्ट छोड़ें</button></div>
   <div class="progress"><span id="progressBar"></span></div>
-  <div class="topline"><span id="counter">प्रश्न 1</span><span id="answered">हल किए: 0</span></div>
-  <div class="question" id="questionText"></div>
-  <div id="options"></div>
-  <div class="row" style="justify-content:space-between;margin-top:15px">
-   <button id="prevBtn">← पिछला</button><button class="primary" id="nextBtn">अगला →</button>
-  </div>
+  <div class="topline"><span id="counter"></span><span id="answered"></span></div>
+  <div class="question" id="questionText"></div><div id="options"></div>
+  <div class="row" style="justify-content:space-between;margin-top:15px"><button id="prevBtn">← पिछला</button><button class="primary" id="nextBtn">अगला →</button></div>
  </div>
  <div class="card"><b>प्रश्न सूची</b><div class="grid" id="questionGrid"></div></div>
  <div class="card"><button class="primary" style="width:100%" id="submitBtn">टेस्ट Submit करें</button></div>
 </section>
-
 <section id="result" class="hidden">
- <div class="card result">
-  <h2>आपका परिणाम</h2><div class="score" id="scoreText">0/0</div>
-  <p id="percentText"></p>
-  <div class="stats">
-   <div class="stat"><b id="correctText">0</b><span>सही उत्तर</span></div>
-   <div class="stat"><b id="wrongText">0</b><span>गलत उत्तर</span></div>
-   <div class="stat"><b id="skipText">0</b><span>छोड़े गए</span></div>
-  </div>
-  <p id="resultNote" class="muted"></p>
-  <button class="primary" id="homeBtn" style="margin-top:15px">Dashboard पर वापस जाएँ</button>
- </div>
- <div class="card"><h2>उत्तर समीक्षा</h2><div id="review"></div></div>
+ <div class="card result"><h2>आपका परिणाम</h2><div class="score" id="scoreText">0/0</div><p id="percentText"></p>
+  <div class="stats"><div class="stat"><b id="correctText">0</b><span>सही उत्तर</span></div><div class="stat"><b id="wrongText">0</b><span>गलत उत्तर</span></div><div class="stat"><b id="skipText">0</b><span>छोड़े गए</span></div></div>
+  <p id="resultNote" class="muted"></p><button class="primary" id="homeBtn" style="margin-top:15px">Dashboard पर वापस जाएँ</button>
+ </div><div class="card"><h2>उत्तर समीक्षा</h2><div id="review"></div></div>
 </section>
 </main>
-<footer>HSSC PYQ MASTER • प्रश्न बैंक को अपने आधिकारिक/विश्वसनीय स्रोतों से सत्यापित करें।</footer>
+<footer>HSSC PYQ MASTER • प्रश्न बैंक आपके ब्राउज़र में सेव होता है।</footer>
 <script>
-const demo = [
- {group:"C",topic:"हरियाणा GK",question:"हरियाणा राज्य का गठन किस वर्ष हुआ?",options:["1966","1956","1971","1981"],answer:0,explanation:"हरियाणा का गठन 1 नवंबर 1966 को हुआ।"},
- {group:"C",topic:"हरियाणा GK",question:"हरियाणा की राजधानी कौन-सी है?",options:["रोहतक","चंडीगढ़","हिसार","करनाल"],answer:1},
- {group:"C",topic:"भारतीय संविधान",question:"भारतीय संविधान कब लागू हुआ?",options:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],answer:1},
- {group:"C",topic:"गणित",question:"200 का 15% कितना है?",options:["15","20","30","35"],answer:2},
- {group:"C",topic:"रीजनिंग",question:"श्रृंखला पूरी करें: 2, 4, 8, 16, ?",options:["20","24","30","32"],answer:3},
- {group:"D",topic:"हरियाणा GK",question:"हरियाणा दिवस कब मनाया जाता है?",options:["1 नवंबर","15 अगस्त","26 जनवरी","2 अक्टूबर"],answer:0},
- {group:"D",topic:"सामान्य ज्ञान",question:"भारत का राष्ट्रीय पशु कौन-सा है?",options:["शेर","बाघ","हाथी","तेंदुआ"],answer:1},
- {group:"D",topic:"गणित",question:"12 × 8 का मान क्या है?",options:["86","92","96","108"],answer:2},
- {group:"D",topic:"रीजनिंग",question:"यदि A=1, B=2, तो D का मान क्या होगा?",options:["2","3","4","5"],answer:2},
- {group:"D",topic:"विज्ञान",question:"पौधे अपना भोजन किस प्रक्रिया से बनाते हैं?",options:["श्वसन","प्रकाश संश्लेषण","वाष्पीकरण","पाचन"],answer:1}
-];
-let bank=[...demo], group="C", questions=[], answers={}, index=0, mode="mock", currentTopic="";
+const STORE_KEY="hssc_pyq_master_bank_v2";
+let bank=loadBank(),group="C",questions=[],answers={},index=0,mode="mock",currentTopic="";
 const $=id=>document.getElementById(id);
+function loadBank(){try{const x=JSON.parse(localStorage.getItem(STORE_KEY)||"[]");return Array.isArray(x)?x:[]}catch{return []}}
+function saveBank(){localStorage.setItem(STORE_KEY,JSON.stringify(bank))}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function show(id){["home","test","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));window.scrollTo(0,0)}
 function groupBank(){return bank.filter(q=>q.group===group)}
 function topicsRender(){
- const names=[...new Set(groupBank().map(q=>q.topic))];
- $("topics").innerHTML=names.length?names.map(t=>`<button data-topic="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join(""):"<span class='muted'>इस Group के लिए अभी कोई प्रश्न उपलब्ध नहीं है।</span>";
+ const gb=groupBank(),names=[...new Set(gb.map(q=>q.topic))].sort();
+ $("totalCount").textContent=gb.length;$("topicCount").textContent=names.length;
+ $("topics").innerHTML=names.length?names.map(t=>`<button data-topic="${escapeHtml(t)}">${escapeHtml(t)} (${gb.filter(q=>q.topic===t).length})</button>`).join(""):"<span class='muted'>इस Group के लिए अभी कोई प्रश्न उपलब्ध नहीं है।</span>";
  document.querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>startTopic(b.dataset.topic));
- const n=groupBank().length;
- $("mockInfo").textContent=`इस Group के प्रश्न बैंक में अभी ${n} प्रश्न उपलब्ध हैं। Mock Test के लिए कम-से-कम 100 प्रश्न जरूरी हैं।`;
- $("mockBtn").disabled=n<100;
+ $("mockInfo").textContent=`Group ${group} में ${gb.length} प्रश्न उपलब्ध हैं। Mock Test के लिए कम-से-कम 100 प्रश्न जरूरी हैं।`;
+ $("mockBtn").disabled=gb.length<100;
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 document.querySelectorAll("[data-group]").forEach(b=>b.onclick=()=>{group=b.dataset.group;document.querySelectorAll("[data-group]").forEach(x=>x.classList.toggle("active",x===b));topicsRender()});
-function startMock(){mode="mock";currentTopic="";questions=shuffle(groupBank()).slice(0,100);start();}
-function startTopic(topic){mode="topic";currentTopic=topic;questions=shuffle(groupBank().filter(q=>q.topic===topic));if(!questions.length)return;start();}
-function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
-function start(){answers={};index=0;$("testTitle").textContent=mode==="mock"?`Group ${group} • Mock Test`:`Group ${group} • ${currentTopic}`;$("testSub").textContent=`कुल प्रश्न: ${questions.length} • प्रत्येक सही उत्तर: 1 अंक`;show("test");renderQuestion();}
+function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+function startMock(){mode="mock";currentTopic="";questions=shuffle(groupBank()).slice(0,100);start()}
+function startTopic(topic){mode="topic";currentTopic=topic;questions=shuffle(groupBank().filter(q=>q.topic===topic));if(!questions.length)return;start()}
+function start(){answers={};index=0;$("testTitle").textContent=mode==="mock"?`Group ${group} • Mock Test`:`Group ${group} • ${currentTopic}`;$("testSub").textContent=`कुल प्रश्न: ${questions.length} • प्रत्येक सही उत्तर: 1 अंक`;show("test");renderQuestion()}
 function renderQuestion(){
- const q=questions[index];$("counter").textContent=`प्रश्न ${index+1} / ${questions.length}`;$("answered").textContent=`हल किए: ${Object.keys(answers).length}`;$("progressBar").style.width=`${(Object.keys(answers).length/questions.length)*100}%`;$("questionText").textContent=q.question;
- $("options").innerHTML=q.options.map((o,i)=>`<button class="option ${answers[index]===i?"selected":""}" data-opt="${i}">${"ABCD"[i]}. ${escapeHtml(o)}</button>`).join("");
- document.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{answers[index]=Number(b.dataset.opt);renderQuestion();});
+ const q=questions[index];$("counter").textContent=`प्रश्न ${index+1} / ${questions.length}`;$("answered").textContent=`हल किए: ${Object.keys(answers).length}`;$("progressBar").style.width=`${Object.keys(answers).length/questions.length*100}%`;$("questionText").textContent=q.question;
+ $("options").innerHTML=q.options.map((o,i)=>`<button class="option ${answers[index]===i?"selected":""}" data-opt="${i}">${"ABCD"[i]||i+1}. ${escapeHtml(o)}</button>`).join("");
+ document.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{answers[index]=Number(b.dataset.opt);renderQuestion()});
  $("prevBtn").disabled=index===0;$("nextBtn").textContent=index===questions.length-1?"अंतिम प्रश्न":"अगला →";
  $("questionGrid").innerHTML=questions.map((_,i)=>`<button class="qnum ${answers[i]!==undefined?"done":""}" data-q="${i}">${i+1}</button>`).join("");
- document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{index=Number(b.dataset.q);renderQuestion();});
+ document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{index=Number(b.dataset.q);renderQuestion()});
 }
-$("mockBtn").onclick=startMock;$("prevBtn").onclick=()=>{if(index>0){index--;renderQuestion();}};$("nextBtn").onclick=()=>{if(index<questions.length-1){index++;renderQuestion();}};
-$("exitBtn").onclick=()=>{if(confirm("क्या आप टेस्ट छोड़ना चाहते हैं?"))show("home");};
-$("submitBtn").onclick=()=>{if(!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;finish();};
+$("mockBtn").onclick=startMock;$("prevBtn").onclick=()=>{if(index>0){index--;renderQuestion()}};$("nextBtn").onclick=()=>{if(index<questions.length-1){index++;renderQuestion()}};
+$("exitBtn").onclick=()=>{if(confirm("क्या आप टेस्ट छोड़ना चाहते हैं?"))show("home")};
+$("submitBtn").onclick=()=>{if(confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))finish()};
 function finish(){
  let correct=0,wrong=0,skip=0;
- questions.forEach((q,i)=>{if(answers[i]===undefined)skip++;else if(answers[i]===q.answer)correct++;else wrong++;});
- let pct=Math.round(correct/questions.length*100);
+ questions.forEach((q,i)=>{if(answers[i]===undefined)skip++;else if(answers[i]===q.answer)correct++;else wrong++});
+ const pct=Math.round(correct/questions.length*100);
  $("scoreText").textContent=`${correct}/${questions.length}`;$("percentText").textContent=`आपका स्कोर: ${pct}%`;
  $("correctText").textContent=correct;$("wrongText").textContent=wrong;$("skipText").textContent=skip;
- $("resultNote").textContent="स्कोर में प्रत्येक सही उत्तर के लिए 1 अंक जोड़ा गया है।";
- $("review").innerHTML=questions.map((q,i)=>{let a=answers[i],ok=a===q.answer;return `<div style="padding:12px 0;border-bottom:1px solid var(--line)"><b>${i+1}. ${escapeHtml(q.question)}</b><p style="margin:7px 0;color:${a===undefined?'#68738a':ok?'#16834b':'#c43d4d'}">आपका उत्तर: ${a===undefined?'नहीं दिया':escapeHtml(q.options[a])}</p><p style="margin:5px 0;color:#16834b">सही उत्तर: ${escapeHtml(q.options[q.answer])}</p>${q.explanation?`<p class="muted">${escapeHtml(q.explanation)}</p>`:""}</div>`}).join("");
+ $("resultNote").textContent="प्रत्येक सही उत्तर के लिए 1 अंक।";
+ $("review").innerHTML=questions.map((q,i)=>{let a=answers[i],ok=a===q.answer;return `<div class="review-item"><b>${i+1}. ${escapeHtml(q.question)}</b><p style="margin:7px 0;color:${a===undefined?'#68738a':ok?'#16834b':'#c43d4d'}">आपका उत्तर: ${a===undefined?'नहीं दिया':escapeHtml(q.options[a])}</p><p style="margin:5px 0;color:#16834b">सही उत्तर: ${escapeHtml(q.options[q.answer])}</p>${q.explanation?`<p class="muted">${escapeHtml(q.explanation)}</p>`:""}<p class="muted">${q.year?`वर्ष: ${escapeHtml(q.year)} • `:""}${q.paper?escapeHtml(q.paper):""}</p></div>`}).join("");
  show("result");
 }
-$("homeBtn").onclick=()=>{show("home");topicsRender();};
+$("homeBtn").onclick=()=>{show("home");topicsRender()};
 $("bankFile").onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
- try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error("JSON में प्रश्नों की सूची होनी चाहिए");
- const valid=data.filter(q=>["C","D"].includes(q.group)&&q.topic&&q.question&&Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length);
- if(!valid.length)throw Error("सही फॉर्मेट वाला कोई प्रश्न नहीं मिला");
- bank=[...bank,...valid];$("bankStatus").textContent=`${valid.length} प्रश्न सफलतापूर्वक जोड़े गए। कुल प्रश्न: ${bank.length} (यह ब्राउज़र सत्र तक रहेंगे)।`;topicsRender();
- }catch(err){$("bankStatus").textContent="फाइल पढ़ने में समस्या: "+err.message;}
+ try{
+  const data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error("JSON में प्रश्नों की सूची होनी चाहिए");
+  const valid=data.filter(q=>["C","D"].includes(q.group)&&typeof q.topic==="string"&&q.topic.trim()&&typeof q.question==="string"&&q.question.trim()&&Array.isArray(q.options)&&q.options.length>=2&&q.options.every(o=>typeof o==="string")&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.options.length);
+  if(!valid.length)throw Error("सही फॉर्मेट वाला कोई प्रश्न नहीं मिला");
+  const seen=new Set(bank.map(q=>`${q.group}|${q.topic}|${q.question}`));
+  const fresh=valid.filter(q=>!seen.has(`${q.group}|${q.topic}|${q.question}`));
+  bank=[...bank,...fresh];saveBank();topicsRender();
+  $("bankStatus").textContent=`${fresh.length} नए प्रश्न सेव हुए। ${valid.length-fresh.length} डुप्लिकेट छोड़े गए। कुल प्रश्न: ${bank.length}।`;
+ }catch(err){$("bankStatus").textContent="फाइल पढ़ने में समस्या: "+err.message}
+ e.target.value="";
 };
+$("clearBtn").onclick=()=>{if(confirm("क्या इस ब्राउज़र में सेव पूरा प्रश्न बैंक हटाना चाहते हैं?")){bank=[];saveBank();topicsRender();$("bankStatus").textContent="प्रश्न बैंक हटा दिया गया।"}};
 topicsRender();
 </script>
 </body></html>
